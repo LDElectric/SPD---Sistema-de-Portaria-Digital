@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portaria Digital - Intranet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 960px; /* Aumentado para acomodar mais colunas */
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Centraliza o conteúdo do cabeçalho */
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        header .logo-container {
+            margin-right: 20px;
+        }
+        header img {
+            max-width: 100px;
+            height: auto;
+            border-radius: 5px;
+        }
+        header .header-text {
+            text-align: left;
+        }
+        header h1 {
+            margin: 0;
+            color: #0056b3;
+            font-size: 1.8em;
+        }
+        header p {
+            margin: 5px 0 0;
+            color: #666;
+        }
+        .section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        h2 {
+            color: #0056b3;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #0056b3;
+            color: white;
+        }
+        .total-pessoas {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .form-relatorio {
+            display: flex;
+            flex-wrap: wrap; /* Permite que os itens quebrem a linha */
+            gap: 10px;
+            margin-top: 15px;
+            align-items: flex-end; /* Alinha os itens na parte inferior */
+        }
+        .form-relatorio div {
+            flex: 1; /* Faz com que os campos de data ocupem o espaço disponível */
+            min-width: 150px; /* Largura mínima para os campos de data */
+        }
+        .form-relatorio label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-relatorio input[type="date"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%; /* Ocupa 100% do seu flex-item */
+        }
+        .form-relatorio button {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            white-space: nowrap; /* Evita que o texto do botão quebre */
+        }
+        .form-relatorio button:hover {
+            background-color: #218838;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        /* Responsividade para telas pequenas */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            header .logo-container {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            header .header-text {
+                text-align: center;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            h2 {
+                font-size: 1.2em;
+            }
+            th, td {
+                padding: 6px;
+                font-size: 0.8em;
+            }
+            .form-relatorio {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .form-relatorio button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img id="company-logo" src="" alt="Logo da Empresa" style="display:none;">
+            </div>
+            <div class="header-text">
+                <h1 id="company-name">Portaria Digital</h1>
+                <p>Acesso Intranet</p>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2>Pessoas Atualmente no Local</h2>
+            <p class="total-pessoas" id="total-pessoas">Total de pessoas: 0</p>
+            <table id="pessoas-table">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Detalhe</th>
+                        <th>Entrada</th>
+                        <th>Permanência</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dados serão carregados aqui via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Gerar Relatório de Acessos</h2>
+            <form id="report-form" class="form-relatorio">
+                <div>
+                    <label for="start-date">Data Inicial:</label>
+                    <input type="date" id="start-date" name="start_date" required>
+                </div>
+                <div>
+                    <label for="end-date">Data Final:</label>
+                    <input type="date" id="end-date" name="end_date" required>
+                </div>
+                <button type="submit">Gerar e Baixar PDF</button>
+            </form>
+        </div>
+
+        <footer>
+            <p>&copy; <span id="current-year"></span> Portaria Digital. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+
+        function fetchPessoasNoLocal() {
+            fetch("/api/pessoas_no_local")
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.getElementById("pessoas-table").getElementsByTagName("tbody")[0];
+                    tableBody.innerHTML = ""; // Limpa a tabela
+                    document.getElementById("total-pessoas").textContent = `Total de pessoas: ${data.length}`;
+
+                    data.forEach(pessoa => {
+                        let row = tableBody.insertRow();
+                        row.insertCell(0).textContent = pessoa.nome;
+                        row.insertCell(1).textContent = pessoa.detalhe;
+                        row.insertCell(2).textContent = pessoa.entrada;
+                        row.insertCell(3).textContent = pessoa.permanencia || ""; // Adiciona a permanência
+                    });
+                })
+                .catch(error => console.error("Erro ao buscar pessoas no local:", error));
+        }
+
+        // Função para carregar configurações iniciais (nome da empresa, logo)
+        function loadCompanyInfo() {
+            fetch("/api/company_info")
+                .then(response => response.json())
+                .then(info => {
+                    const companyNameElement = document.getElementById("company-name");
+                    const companyLogoElement = document.getElementById("company-logo");
+
+                    if (info.company_name) {
+                        companyNameElement.textContent = info.company_name;
+                    }
+                    if (info.logo_base64) {
+                        companyLogoElement.src = `data:image/png;base64,${info.logo_base64}`;
+                        companyLogoElement.style.display = "block";
+                    }
+                })
+                .catch(error => console.error("Erro ao carregar informações da empresa:", error));
+        }
+
+        document.getElementById("report-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const startDate = document.getElementById("start-date").value;
+            const endDate = document.getElementById("end-date").value;
+            window.open(`/api/relatorio?data_inicio=${startDate}&data_fim=${endDate}`, "_blank");
+        });
+
+        // Carrega as configurações e busca as pessoas no local ao carregar a página
+        document.addEventListener("DOMContentLoaded", () => {
+            loadCompanyInfo();
+            fetchPessoasNoLocal();
+            setInterval(fetchPessoasNoLocal, 10000); // Atualiza a cada 10 segundos
+
+            const hoje = new Date().toISOString().split("T")[0];
+            document.getElementById("start-date").value = hoje;
+            document.getElementById("end-date").value = hoje;
+        });
+    </script>
+</body>
+</html>
+

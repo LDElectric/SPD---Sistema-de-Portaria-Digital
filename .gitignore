@@ -1,0 +1,9 @@
+portaria.db
+config.ini
+*.pdf
+__pycache__/
+*.pyc
+Backup/
+venv/
+.env
+*.log
